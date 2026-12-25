@@ -68,11 +68,75 @@
         .seal { width:110px; height:110px; border-radius:50%; border:3px solid rgba(212,167,44,.6); display:flex; align-items:center; justify-content:center; color:#b88f1f; font-weight:800; font-size:11px; text-align:center; transform:rotate(-8deg); background:rgba(255,251,235,.7); }
         .footer-note { margin-top:18px; font-size:10px; color:#64748b; text-align:center; }
         @media print {
-            body { background:#fff; padding:0; }
-            .no-print { display:none !important; }
-            .sheet-wrap { max-width:none; }
-            .certificate { box-shadow:none; min-height: 0; height: 185mm; }
             @page { size: A4 landscape; margin: 8mm; }
+            html, body {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                background: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print { display:none !important; }
+            .sheet-wrap { max-width:none; width:100%; margin:0; }
+            /* Tinggi mengikuti konten (auto) agar tanda tangan & catatan kaki tidak terpotong;
+               ukuran area cetak A4 landscape = 281 x 194 mm. */
+            .certificate {
+                width: 100%;
+                height: auto;
+                min-height: 186mm;
+                padding: 6mm;
+                border-width: 2.5mm;
+                box-shadow: none;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .certificate:before { inset: 3mm; border-width: 0.5mm; }
+            .certificate:after { inset: 5mm; border-width: 0.3mm; }
+            .content { padding: 3mm 6mm; }
+            .brand { margin-bottom: 2mm; }
+            .brand-badge, .brand img { width: 12mm; height: 12mm; border-radius: 3mm; }
+            .brand-name .app { font-size: 10pt; }
+            .brand-name .school { font-size: 8.5pt; }
+            .eyebrow { margin-top: 4mm; font-size: 9pt; letter-spacing: 2.5pt; }
+            .title { font-size: 30pt; margin: 2mm 0 1mm; }
+            .subtitle { font-size: 9pt; margin-bottom: 5mm; }
+            .given { font-size: 9pt; margin-bottom: 1mm; }
+            .student-name { font-size: 22pt; margin: 0 0 2mm; }
+            .line { margin-bottom: 3mm; max-width: 140mm; }
+            .meta { gap: 5mm; margin-bottom: 4mm; font-size: 9pt; }
+            .award-box { margin: 3mm auto; max-width: 175mm; padding: 3mm 5mm; border-radius: 3mm; }
+            .award-label { font-size: 8pt; margin-bottom: 1mm; }
+            .award-name { font-size: 18pt; }
+            .award-desc { margin-top: 2mm; font-size: 8.5pt; line-height: 1.4; }
+            .stats { margin-top: 3mm; gap: 5mm; font-size: 8.5pt; }
+            .stats .pill { padding: 1mm 3mm; }
+            .footer { margin-top: 7mm; padding: 0 4mm; }
+            .sign { width: 70mm; }
+            .sign .role { font-size: 8.5pt; }
+            .sign .space { height: 16mm; }
+            .sign .name { font-size: 9.5pt; }
+            .sign .nip { font-size: 8pt; }
+            .seal { width: 28mm; height: 28mm; font-size: 8pt; border-width: 0.7mm; }
+            .footer-note { margin-top: 3mm; font-size: 7.5pt; }
+            .watermark { font-size: 80px; }
+        }
+        /* Fallback bila dialog cetak tetap memakai A4 portrait (mis. @page diabaikan browser):
+           perkecil komposisi agar sertifikat tetap utuh, tidak terpotong di sisi kanan. */
+        @media print and (max-width: 800px) {
+            .certificate { min-height: 0; padding: 4mm; border-width: 2mm; }
+            .certificate:before { inset: 2mm; }
+            .certificate:after { inset: 3.5mm; }
+            .content { padding: 2mm 3mm; }
+            .title { font-size: 24pt; }
+            .student-name { font-size: 18pt; }
+            .award-name { font-size: 15pt; }
+            .subtitle, .award-desc { font-size: 8pt; }
+            .footer { margin-top: 5mm; }
+            .sign { width: 50mm; }
+            .sign .space { height: 12mm; }
+            .seal { width: 22mm; height: 22mm; }
+            .stats { gap: 3mm; flex-wrap: wrap; }
         }
     </style>
 </head>
